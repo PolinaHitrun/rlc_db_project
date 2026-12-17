@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RLC — Поиск</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">RLC</a>
+    <nav class="nav">
+      <a class="active" href="/">Поиск</a>
+      <a href="/stats-page">Статистика</a>
+    </nav>
+  </header>
+
+  <main class="wrap search-layout">
+    <section class="panel">
+      <h2 class="panel-title">Поиск по корпусу</h2>
+      <div class="controls">
+        <select id="langSelect" onchange="loadSentences()">
+          <option value="">Язык: все</option>
+        </select>
+        <select id="matchMode" onchange="loadSentences()">
+          <option value="all">Все теги (AND)</option>
+          <option value="any">Любой тег (OR)</option>
+        </select>
+        <select id="baseTagSelect" onchange="onBaseTagPick()">
+          <option value="">Выбрать тег...</option>
+        </select>
+        <div id="comboChips" class="combo-chips full"></div>
+        <input class="full" id="searchInput" placeholder="Слово в предложении или спан ошибки..." onkeydown="if(event.key==='Enter') loadSentences()" />
+        <button class="full" onclick="loadSentences()">Найти</button>
+      </div>
+      <div id="sentList" class="sent-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Разметка предложения</h2>
+      <div id="detailHeader" class="sent-meta">Выберите предложение в списке слева</div>
+      <div id="detailText" class="sent-body" style="margin-bottom: 16px;"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Тег</th>
+            <th>Спан</th>
+            <th>Исправление</th>
+            <th>Источник</th>
+            <th>Conf</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="annBody"></tbody>
+      </table>
+
+      <div id="createBox" style="display:none; margin-top: 20px;">
+        <h3 class="panel-title">Новая аннотация</h3>
+        <div class="add-form">
+          <select id="newTag">
+            <option value="" disabled selected>Тег</option>
+          </select>
+          <select id="newAnnotator">
+            <option value="" disabled selected>Разметчик</option>
+          </select>
+          <input id="newSpan" placeholder="Фрагмент с ошибкой" />
+          <input id="newCorr" placeholder="Исправление" />
+          <button onclick="createAnnotation()">Добавить</button>
+        </div>
+        <div id="formMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/search.js"></script>
+</body>
+</html>

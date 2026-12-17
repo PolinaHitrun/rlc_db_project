@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: rlc_mysql
+    environment:
+      MYSQL_DATABASE: rlc_db
+      MYSQL_USER: rlc_user
+      MYSQL_PASSWORD: rlc_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./app
+    container_name: rlc_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: rlc_db
+      DB_USER: rlc_user
+      DB_PASSWORD: rlc_password
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code
+
+volumes:
+  mysql_data:
